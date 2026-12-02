@@ -1,0 +1,360 @@
+\documentclass{article}
+\usepackage[edges]{forest}
+\usepackage[table]{xcolor}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{letterpaper, margin=1in, includefoot}
+
+\usepackage{dirtree}
+\renewcommand*\DTstylecomment{\normalfont\itshape\small\color{gray!60!black}}
+\renewcommand*\DTstyle{\ttfamily\footnotesize\color{teal!60!black}}
+
+\usepackage{fontspec}
+\setmainfont{Crimson Pro}
+\setmonofont{Courier New}
+
+\usepackage{tcolorbox}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{scrextend}
+\usepackage{listings}
+\usepackage{hyperref}
+
+\changefontsizes{13.5pt}
+\tcbuselibrary{skins, breakable}
+
+\setlength{\emergencystretch}{5em}
+\setlength{\hbadness}{100000}
+
+\lstset{
+	language=Java,
+	basicstyle=\ttfamily\footnotesize,
+	backgroundcolor=\color{white},
+	frame=single,
+	rulecolor=\color{gray!50!black},
+	breaklines=true,
+	showstringspaces=false,
+	keywordstyle=\color{blue!60!black}\bfseries,
+	commentstyle=\color{gray!60!black}\itshape,
+	stringstyle=\color{teal!60!black},
+	tabsize=4,
+	xleftmargin=4pt,
+	xrightmargin=4pt
+}
+
+\makeatletter
+\newcommand{\subtitle}[1]{%
+	\gdef\@subtitle{#1}%
+}
+
+\renewcommand{\maketitle}{%
+	\begin{center}
+		\begin{tcolorbox}[
+			colback=white,
+			colframe=black,
+			boxrule=0.8pt,
+			arc=2mm,
+			width=0.9\textwidth
+			]
+			\centering
+			{\LARGE \bfseries \@title \par}
+			\vskip 0.5em
+			{\Large \itshape \@subtitle \par}
+			\vskip 1em
+			{\large \@author \par}
+			\vskip 0.5em
+			{\normalsize \@date \par}
+		\end{tcolorbox}
+	\end{center}
+}
+\makeatother
+
+\title{CFIA Java Recall Analyzer}
+\subtitle{Self-Project}
+\author{Rahie Datta}
+\date{December 2, 2026}
+
+\begin{document}
+	\maketitle
+	\thispagestyle{empty}
+
+	\section{Overview}
+	\begin{tcolorbox}[
+		colback=blue!5!white,
+		colframe=blue!50!black,
+		arc=2mm,
+		boxrule=0.8pt
+		]
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{Goal:} A fast, clean Java console application that parses real CFIA food recall data, indexes records using \texttt{HashMap} and \texttt{PriorityQueue} for instant lookups, and computes statistical risk metrics.
+			\item \textbf{Tech Stack:} Standard Java 17+ (\texttt{java.io}, \texttt{java.util}). Zero external \texttt{.jar} dependencies.
+			\item \textbf{Why Government Managers Love It:} Mirrors enterprise Java systems used across Federal departments (CFIA, Health Canada, CRA) while proving strong Object-Oriented Design (COMP 1406/2404), core Data Structures (COMP 2402), and applied statistical analysis.
+		\end{itemize}
+	\end{tcolorbox}
+
+	\section{Project Architecture \& Step-by-Step Build Guide}
+	\begin{tcolorbox}[
+		colback=gray!5!white,
+		colframe=gray!60!black,
+		detach title,
+		arc=2mm,
+		boxrule=0.8pt,
+		breakable
+		]
+		\textbf{Clean 4-File Project Structure}
+		\dirtree{%
+			.1 \textbf{\textcolor{blue!50!black}{cfia-java-analyzer/}}.
+			.2 \textbf{\textcolor{blue!60!black}{data/}}.
+			.3 cfia\_recalls.csv\DTcomment{(Downloaded from open.canada.ca)}.
+			.2 \textbf{\textcolor{blue!60!black}{src/}}.
+			.3 RecallNotice.java\DTcomment{(OOP Data Model and Risk Scoring)}.
+			.3 RecallParser.java\DTcomment{(Safe CSV file reader)}.
+			.3 RiskEngine.java\DTcomment{(HashMaps, PriorityQueues and Math stats)}.
+			.3 Main.java\DTcomment{(Clean interactive CLI menu)}.
+			.2 README.md.
+		}
+
+		\textbf{Step 1: Download the Dataset (5 Minutes)}
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{Source:} Go to \texttt{open.canada.ca} and download the CFIA Food Recall Warnings CSV file.
+			\item \textbf{Placement:} Save it as \texttt{data/cfia\_recalls.csv} inside the project folder.
+		\end{itemize}
+
+		\textbf{Step 2: Create the Data Model (\texttt{RecallNotice.java})}
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{Encapsulation \& Sorting:} Use clean encapsulation and implement \texttt{Comparable<RecallNotice>} so recalls automatically sort by severity.
+			\item \textbf{Attributes:} \texttt{date}, \texttt{title}, \texttt{category}, \texttt{hazard}, \texttt{province}, and \texttt{recallClass} (Class I, II, or III).
+			\item \textbf{Math / Risk Score:} Assign a numeric risk score ($\text{Class I} = 3$, $\text{Class II} = 2$, $\text{Class III} = 1$) so the engine can rank high-risk recalls first.
+		\end{itemize}
+
+		\textbf{Step 3: Build the CSV Parser (\texttt{RecallParser.java})}
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{Quote-Aware Parsing:} Use \texttt{BufferedReader} and a regex split (\texttt{line.split(",(?=(?:[\^{}"]*"[\^{}"]*")*[\^{}"]*\$)")}) so commas inside quoted food descriptions do not break columns.
+		\end{itemize}
+
+		\textbf{Step 4: Build the Data Structures \& Math Engine (\texttt{RiskEngine.java})}
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{Fast Indexing (\texttt{HashMap<String, List<RecallNotice>>}):} Group recalls by Province and Hazard Type during startup for $O(1)$ lookup speed.
+			\item \textbf{Top-$K$ High-Risk Ranking (\texttt{PriorityQueue<RecallNotice>}):} Use a max-heap to immediately pull the most severe recalls for any province or food category.
+			\item \textbf{Statistical Summary:} Compute the Mean ($\mu$), Standard Deviation ($\sigma$), and Percentage Distribution of recall severity across food categories:
+			\[
+				\mu = \frac{1}{N} \sum_{i=1}^{N} w_i, \qquad \sigma = \sqrt{\frac{1}{N} \sum_{i=1}^{N} (w_i - \mu)^2}
+			\]
+		\end{itemize}
+
+		\textbf{Step 5: Build the Simple CLI (\texttt{Main.java})}
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{Option 1:} Search recalls by keyword (e.g., \texttt{"Peanut"}, \texttt{"Listeria"}).
+			\item \textbf{Option 2:} View top high-risk recalls by Province (e.g., \texttt{"ON"}).
+			\item \textbf{Option 3:} Print Statistical Risk Report (Mean, Std Dev, Category \% breakdown).
+			\item \textbf{Option 4:} Exit.
+		\end{itemize}
+	\end{tcolorbox}
+
+	\section{Data Processing \& Risk Analysis Pipeline}
+	\begin{center}
+		\begin{tcolorbox}[
+			colback=blue!5!white,
+			colframe=blue!50!black,
+			width=0.85\textwidth,
+			arc=2mm,
+			boxrule=0.8pt,
+			breakable
+		]
+			\centering
+			\textbf{End-to-End CFIA Recall Processing Architecture}\\[0.5em]
+			\begin{tcolorbox}[colback=white, colframe=black, halign=center, width=0.8\textwidth, boxrule=0.5pt]
+				\textbf{1. CSV Ingestion (\texttt{RecallParser.java})} \\
+				\textit{Reads \texttt{cfia\_recalls.csv} via \texttt{BufferedReader} with quote-safe regex splitting}
+			\end{tcolorbox}
+			{\small$\Downarrow$ \textit{Encapsulation \& Risk Weighting} $\Downarrow$}
+			\begin{tcolorbox}[colback=white, colframe=black, halign=center, width=0.8\textwidth, boxrule=0.5pt]
+				\textbf{2. Domain Modeling (\texttt{RecallNotice.java})} \\
+				\textit{Maps Class I/II/III to weights $\{3, 2, 1\}$ with \texttt{Comparable} descending order}
+			\end{tcolorbox}
+			{\small$\Downarrow$ \textit{$O(1)$ Indexing \& Max-Heap Ranking} $\Downarrow$}
+			\begin{tcolorbox}[colback=white, colframe=black, halign=center, width=0.8\textwidth, boxrule=0.5pt]
+				\textbf{3. Analytics Engine (\texttt{RiskEngine.java})} \\
+				\textit{\texttt{HashMap} lookups, \texttt{PriorityQueue} top-$K$ extraction, and $\mu / \sigma$ statistics}
+			\end{tcolorbox}
+			{\small$\Downarrow$ \textit{Interactive Console Queries} $\Downarrow$}
+			\begin{tcolorbox}[colback=white, colframe=black, halign=center, width=0.8\textwidth, boxrule=0.5pt]
+				\textbf{4. Command-Line Interface (\texttt{Main.java})} \\
+				\textit{Menu-driven keyword search, provincial risk queries, and statistical reports}
+			\end{tcolorbox}
+		\end{tcolorbox}
+	\end{center}
+
+	\vspace{1em}
+
+	\section{Clean Starter Code (Copy \& Run)}
+	\begin{tcolorbox}[
+		colback=gray!5!white,
+		colframe=gray!60!black,
+		arc=2mm,
+		boxrule=0.8pt,
+		breakable
+		]
+		\textbf{\texttt{src/RecallNotice.java}}
+		\begin{lstlisting}
+public class RecallNotice implements Comparable<RecallNotice> {
+    private final String date;
+    private final String title;
+    private final String category;
+    private final String hazard;
+    private final String province;
+    private final int riskWeight; // 3 = Class I (High), 2 = Class II, 1 = Class III
+
+    public RecallNotice(String date, String title, String category, String hazard, String province, String recallClass) {
+        this.date = date.trim();
+        this.title = title.trim();
+        this.category = category.trim();
+        this.hazard = hazard.trim();
+        this.province = province.isBlank() ? "National" : province.trim();
+        this.riskWeight = parseRiskWeight(recallClass);
+    }
+
+    private int parseRiskWeight(String recallClass) {
+        if (recallClass.contains("1") || recallClass.contains("I")) return 3;
+        if (recallClass.contains("2") || recallClass.contains("II")) return 2;
+        return 1;
+    }
+
+    public String getTitle() { return title; }
+    public String getCategory() { return category; }
+    public String getHazard() { return hazard; }
+    public String getProvince() { return province; }
+    public int getRiskWeight() { return riskWeight; }
+
+    @Override
+    public int compareTo(RecallNotice other) {
+        return Integer.compare(other.riskWeight, this.riskWeight); // Highest risk first
+    }
+
+    @Override
+    public String toString() {
+        return String.format("[Risk: %d/3] %s | %s (%s) - %s", riskWeight, date, title, hazard, province);
+    }
+}
+		\end{lstlisting}
+
+		\textbf{\texttt{src/RiskEngine.java}}
+		\begin{lstlisting}
+import java.util.*;
+
+public class RiskEngine {
+    private final List<RecallNotice> allRecalls;
+    private final Map<String, List<RecallNotice>> byProvince = new HashMap<>();
+
+    public RiskEngine(List<RecallNotice> recalls) {
+        this.allRecalls = recalls;
+        for (RecallNotice r : recalls) {
+            byProvince.computeIfAbsent(r.getProvince().toUpperCase(), k -> new ArrayList<>()).add(r);
+        }
+    }
+
+    // O(1) Province lookup + PriorityQueue for top N highest-risk recalls
+    public List<RecallNotice> getTopRisksByProvince(String province, int limit) {
+        List<RecallNotice> list = byProvince.getOrDefault(province.toUpperCase(), Collections.emptyList());
+        PriorityQueue<RecallNotice> maxHeap = new PriorityQueue<>(list);
+        
+        List<RecallNotice> top = new ArrayList<>();
+        while (!maxHeap.isEmpty() && top.size() < limit) {
+            top.add(maxHeap.poll());
+        }
+        return top;
+    }
+
+    // Math Minor: Mean, Standard Deviation, and Category Distribution
+    public void printMathSummary() {
+        Map<String, Integer> counts = new HashMap<>();
+        double sumWeights = 0;
+
+        for (RecallNotice r : allRecalls) {
+            counts.put(r.getCategory(), counts.getOrDefault(r.getCategory(), 0) + 1);
+            sumWeights += r.getRiskWeight();
+        }
+
+        double meanRisk = sumWeights / allRecalls.size();
+        double variance = 0;
+        for (RecallNotice r : allRecalls) {
+            variance += Math.pow(r.getRiskWeight() - meanRisk, 2);
+        }
+        double stdDev = Math.sqrt(variance / allRecalls.size());
+
+        System.out.printf("\n--- CFIA Statistical Risk Summary (N = %d) ---\n", allRecalls.size());
+        System.out.printf("Mean Severity Score: %.2f / 3.00 | Std Dev: %.2f\n", meanRisk, stdDev);
+        System.out.println("Category Distribution:");
+        for (Map.Entry<String, Integer> entry : counts.entrySet()) {
+            double pct = (entry.getValue() * 100.0) / allRecalls.size();
+            System.out.printf(" - %-25s : %4d (%.1f%%)\n", entry.getKey(), entry.getValue(), pct);
+        }
+    }
+}
+		\end{lstlisting}
+
+		\textbf{\texttt{src/Main.java}}
+		\begin{lstlisting}
+import java.io.*;
+import java.util.*;
+
+public class Main {
+    public static void main(String[] args) {
+        List<RecallNotice> recalls = loadCsv("data/cfia_recalls.csv");
+        RiskEngine engine = new RiskEngine(recalls);
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("\n1. Top Risks by Province | 2. Statistical Summary | 3. Exit");
+            System.out.print("Select option: ");
+            String choice = scanner.nextLine();
+
+            if (choice.equals("1")) {
+                System.out.print("Enter province (e.g., ON, QC, National): ");
+                String prov = scanner.nextLine();
+                engine.getTopRisksByProvince(prov, 5).forEach(System.out::println);
+            } else if (choice.equals("2")) {
+                engine.printMathSummary();
+            } else if (choice.equals("3")) {
+                break;
+            }
+        }
+    }
+
+    private static List<RecallNotice> loadCsv(String path) {
+        List<RecallNotice> list = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(path))) {
+            String line = br.readLine(); // Skip header
+            while ((line = br.readLine()) != null) {
+                String[] cols = line.split(",(?=(?:[^\"]\"[^\"]\")[^\"]$)", -1);
+                if (cols.length >= 6) {
+                    list.add(new RecallNotice(cols[0], cols[1], cols[2], cols[3], cols[4], cols[5]));
+                }
+            }
+        } catch (IOException e) {
+            System.out.println("Error reading CSV: " + e.getMessage());
+        }
+        return list;
+    }
+}
+		\end{lstlisting}
+	\end{tcolorbox}
+
+	\vspace{1em}
+
+	\section{How to Compile \& Run (2 Commands)}
+	\begin{tcolorbox}[
+		colback=blue!5!white,
+		colframe=blue!50!black,
+		arc=2mm,
+		boxrule=0.8pt
+		]
+		\textbf{In any terminal (VS Code, IntelliJ, or Linux/Mac/Windows terminal):}
+		\begin{lstlisting}[language=bash, keywordstyle=\color{blue!60!black}\bfseries]
+javac src/*.java -d bin
+java -cp bin Main
+		\end{lstlisting}
+	\end{tcolorbox}
+
+\end{document}

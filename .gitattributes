@@ -1,0 +1,24 @@
+﻿# Force all text files to use LF line endings on checkout and check-in
+* text eol=lf
+
+# Explicitly ensure your C source and text subfiles stay LF
+*.c text eol=lf
+*.cpp text eol=lf
+*.txt text eol=lf
+
+# Keep binary files untouched
+*.pdf binary
+*.odt binary
+*.docx binary
+*.jpg binary
+*.png binary
+*.gif binary
+*.zip binary
+*.tar.gz binary
+*.tar binary
+*.bin binary
+*.out binary
+*.exe binary
+*.mov binary
+*.mp4 binary
+*.mov binary
