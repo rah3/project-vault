@@ -1,25 +1,29 @@
 # Project Vault — Rahie Datta
 
-[![Live Portfolio](https://shields.io)](https://github.io)
-[![GitHub](https://shields.io)](https://github.com)
+[Live Portfolio](https://rah3.github.io/project-vault/) | [GitHub Repository](https://github.com/rah3/project-vault)
 
-A centralized repository of software engineering, data validation, and systems programming projects developed during my Bachelor of Computer Science (Minor in Mathematics) at Carleton University.
+This repository serves as a centralized vault of personal projects and academic coursework from my Bachelor of Computer Science (Minor in Mathematics) at Carleton University.
 
 ---
 
-## Featured Projects
+## Personal Projects
 
 ### 1. [CFIA Recall Search and Risk Analyzer](./1-CFIA_Recall_Analyzer/cfia-java-analyzer)
-* **Tech Stack:** Java 17+ (`java.io.*`, `java.util.*` — zero external dependencies), CSV Data Parsing, CLI
-* **Overview:** A standalone console application built to ingest and validate 2,595+ Canadian Food Inspection Agency (CFIA) recall records, rank top risks by province, and compute statistical severity summaries.
-* **Key Engineering Highlights:**
-  * Built a custom CSV parsing engine (`RecallParser`) using `try-with-resources` that safely handles quoted commas and malformed spreadsheet fields.
-  * Designed a weighted risk-scoring model (`RecallNotice`) and analytical engine (`RiskEngine`) to compute provincial top-K risk rankings, mean severity, standard deviation, and category distributions.
+* **Tech Stack:** Java 17+ (zero external dependencies), CSV Data Parsing, CLI
+* **Overview:** Console application parsing 2,595+ Canadian Food Inspection Agency (CFIA) recall records with custom CSV handling, provincial risk rankings, and statistical severity models (`RecallParser`, `RiskEngine`).
 
-### 2. [Professional Portfolio & Telecommunications Database](./0-rah3.github.io)
-* **Live Site:** [rah3.github.io/project-vault/](https://github.io)
-* **Tech Stack:** Node.js, Express, Modular JavaScript (ES Modules), SQLite, SQL, HTML/CSS, GitHub Actions
-* **Overview:** Full-stack web portfolio showcasing systems programming (Linux/Bash), reproducible SQLite telecommunications call-routing workflows, and automated CI/CD deployment via GitHub Actions.
+### 2. [Professional Portfolio Website](./0-rah3.github.io)
+* **Live Site:** [https://rah3.github.io/project-vault/](https://rah3.github.io/project-vault/)
+* **Tech Stack:** Node.js, Express, Modular ES Modules, HTML/CSS, GitHub Actions
+* **Overview:** Full-stack portfolio web application with automated CI/CD deployment.
+
+---
+
+## Academic Coursework Projects (Carleton University)
+
+### 3. [Telecommunications Switching Database](./0-rah3.github.io/COMP3005_Telecommunications_Database) *(COMP 3005)*
+* **Tech Stack:** SQLite, SQL, Relational Database Design
+* **Overview:** Relational database modeling complex call-routing and trunk-selection logic.
 
 ---
 
@@ -27,9 +31,9 @@ A centralized repository of software engineering, data validation, and systems p
 
 ```text
 project-vault/
-├── .github/                  # Automated GitHub Pages CI/CD & Dependabot configuration
-├── 0-rah3.github.io/         # Portfolio web application & SQLite database project
-└── 1-CFIA_Recall_Analyzer/   # Java 17+ CFIA recall parser and statistical risk engine
+├── .github/                  # CI/CD & Dependabot configuration
+├── 0-rah3.github.io/         # Portfolio & COMP 3005 database project
+└── 1-CFIA_Recall_Analyzer/   # Java 17+ CFIA recall parser and risk engine
 ```
 
 ---
