@@ -1,7 +1,24 @@
-\documentclass[11pt]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[margin=1in, includefoot]{geometry}
-\usepackage{tcolorbox, parskip, amssymb, amsmath, booktabs, listings, xcolor, hyperref, float}
+\documentclass{article}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\setmainfont{Crimson Pro}
+
+\usepackage{scrextend}
+\changefontsizes{14.2pt}
+
+\usepackage{geometry}
+\geometry{margin=1in, includefoot}
+
+\usepackage{tcolorbox}
+\usepackage{parskip}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{hyperref}
 
 % --- Professional Link Setup ---
 \definecolor{darkblue}{rgb}{0, 0, 0.5}
@@ -18,13 +35,17 @@
     language=SQL
 }
 
+\setlength{\emergencystretch}{10em}
+\setlength{\hbadness}{18000}
+
 \begin{document}
 
 \begin{tcolorbox}[colback=darkblue!5, colframe=darkblue!75!black, title=\centering\Huge{README: myTunes Database Assembly}]
     \LARGE
     \textbf{Course:} COMP 3005AB - Assignment 3 \\
     \textbf{Student:} Rahie Datta (101263083) \\
-    \textbf{Instructor:} Dr. Louis D. Nel \hfill \textbf{Date:} \today
+    \textbf{Instructor:} Dr. Louis D. Nel \\
+    \textbf{Date:} February 26, 2026
 \end{tcolorbox}
 
 \section{Project Overview}
@@ -36,19 +57,24 @@ The first phase involved querying a telephone system database. Below are the Rel
 \subsection{Relational Algebra Specifications}
 Let $S$=Subscribers, $L$=Lines, $C$=Calls, $V$=Services, $SS$=Service\_Subscribers, and $T$=Trunks.
 
-\begin{enumerate}
-    \item \textbf{P1.01 (Directory):} $\Pi_{name, address, area, office, number} (S \bowtie_{S.portid = L.portid} L)$ \cite{nel_rel_alg}
-    \item \textbf{P1.02 (Office Utilization):} $_{area, office} \mathcal{G}_{COUNT(*) \rightarrow num\_sub} (L)$ \cite{nel_rel_alg}
-    \item \textbf{P1.03 (Intra-switch Calls):} $\Pi_{name} (S \bowtie_{S.portid = C.orig} (C \bowtie L1 \bowtie L2))$ \cite{nel_rel_alg}
-    \item \textbf{P1.04 (No Origination):} $\Pi_{name}(S) - \Pi_{name}(S \bowtie_{S.portid = C.orig} C)$ \cite{nel_rel_alg}
-    \item \textbf{P1.05 (Total Inactivity):} $\Pi_{name}(S) - \Pi_{name}(S \bowtie_{S.orig} C) - \Pi_{name}(S \bowtie_{S.term} C)$ \cite{nel_rel_alg}
-    \item \textbf{P1.06 (Power Users/Division):} $\Pi_{name, service}(S \bowtie SS) \div \Pi_{scode}(V)$ \cite{nel_rel_alg}
-    \item \textbf{P1.07 (Trunk Load):} $_{foreign\_sw} \mathcal{G}_{COUNT(call\_id)} (T \bowtie_{T.portid=C.orig \lor T.portid=C.term} C)$ \cite{nel_rel_alg}
-    \item \textbf{P1.08 (Service Rank):} $\tau_{sub\_count \downarrow} (_{service} \mathcal{G}_{COUNT(portid)} (V \bowtie_{left} SS))$ \cite{nel_rel_alg}
-    \item \textbf{P1.09 (Area 613 Routing):} $\Pi_{portid, foreign\_sw} (T \bowtie \sigma_{area='613'}(TR))$ \cite{nel_rel_alg}
-    \item \textbf{P1.10 (Facility State):} $\Pi_{portid} (\sigma_{state='BUSY'}(CH))$ \cite{nel_rel_alg}
-\end{enumerate}
-
+\begin{align*}
+    \textbf{1. P1.01 (Directory):} \enskip & \Pi_{\text{name, address, area, office, number}} \\
+        & \quad \left(S \bowtie_{S.\text{portid} = L.\text{portid}} L\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{2. P1.02 (Office Utilization):} \enskip & {}_{\text{area, office}} \mathcal{G}_{\text{COUNT}(*) \rightarrow \text{num\_sub}} (L) && \text{\cite{nel_rel_alg}} \\
+    \textbf{3. P1.03 (Intra-switch Calls):} \enskip & \Pi_{\text{name}} \Big(S \bowtie_{S.\text{portid} = C.\text{orig}} \\
+        & \quad (C \bowtie L1 \bowtie L2)\Big) && \text{\cite{nel_rel_alg}} \\
+    \textbf{4. P1.04 (No Origination):} \enskip & \Pi_{\text{name}}(S) \\
+        & \quad - \Pi_{\text{name}}\left(S \bowtie_{S.\text{portid} = C.\text{orig}} C\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{5. P1.05 (Total Inactivity):} \enskip & \Pi_{\text{name}}(S) - \Pi_{\text{name}}\left(S \bowtie_{S.\text{orig}} C\right) \\
+        & \quad - \Pi_{\text{name}}\left(S \bowtie_{S.\text{term}} C\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{6. P1.06 (Power Users/Division):} \enskip & \Pi_{\text{name, service}}(S \bowtie SS) \div \Pi_{\text{scode}}(V) && \text{\cite{nel_rel_alg}} \\
+    \textbf{7. P1.07 (Trunk Load):} \enskip & {}_{\text{foreign\_sw}} \mathcal{G}_{\text{COUNT}(\text{call\_id})} \\
+        & \quad \left(T \bowtie_{T.\text{portid}=C.\text{orig} \lor T.\text{portid}=C.\text{term}} C\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{8. P1.08 (Service Rank):} \enskip & \tau_{\text{sub\_count} \downarrow} \Big({}_{\text{service}} \mathcal{G}_{\text{COUNT}(\text{portid})} \\
+        & \quad (V \bowtie_{\text{left}} SS)\Big) && \text{\cite{nel_rel_alg}} \\
+    \textbf{9. P1.09 (Area 613 Routing):} \enskip & \Pi_{\text{portid, foreign\_sw}} \left(T \bowtie \sigma_{\text{area}='613'}(TR)\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{10. P1.10 (Facility State):} \enskip & \Pi_{\text{portid}} \left(\sigma_{\text{state}='BUSY'}(CH)\right) && \text{\cite{nel_rel_alg}}
+\end{align*}
 
 \section{Problem 2: Database Assembly \& ETL}
 The assembly phase managed the ingestion of 6 TA-contributed datasets. 
@@ -61,6 +87,8 @@ DELETE FROM master_songs WHERE cd_id NOT IN (SELECT cd_id FROM master_cds);
 This resulted in a final count of \textbf{5,532 valid song records} and \textbf{0 orphans}.
 
 \subsection{Final Database Metrics}
+The final metrics confirm the scale and integrity of the assembled \texttt{myTunes} database.
+
 \begin{table}[H]
     \centering
     \begin{tabular}{lr}
@@ -76,28 +104,19 @@ This resulted in a final count of \textbf{5,532 valid song records} and \textbf{
 \end{table}
 
 \section{Maintenance \& Optimization}
-The final \texttt{myTunes.db} was optimized using:
+The final \texttt{myTunes.db} was optimized using standard SQLite maintenance commands \cite{sqlite_doc}:
 \begin{itemize}
     \item \textbf{VACUUM:} To reclaim storage and reduce fragmentation.
     \item \textbf{ANALYZE:} To update the query planner's internal statistics for better join performance.
 \end{itemize}
 
+
+\begingroup
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
 \section{References}
-\begin{thebibliography}{9}
-    \raggedright
-    \bibitem{sqlite_doc} 
-    SQLite Consortium, ``SQLite Documentation,'' \textit{sqlite.org}, 2025. 
-    Available: \url{https://www.sqlite.org/docs.html}
-
-    \bibitem{nel_rel_alg} 
-    L. D. Nel, ``01 Relational Algebra Part 1 Rev1,'' Course Notes for COMP 3005, Carleton University, 2021.
-    Available: \url{https://people.scs.carleton.ca/~ldnel/3005winter2026/notes/05%20Query%20Models/01%20Relational%20Algebra%20Part%201%20Rev1.pdf} \\
-    \textit{Used for: Formalizing SQL queries P1.01--P1.10 into Relational Algebra notation.}
-
-    \bibitem{nel_er_model} 
-    L. D. Nel, ``04 Telephone Switch ER Model Rev 4,'' Course Notes for COMP 3005, Carleton University, 2021. 
-    Available: \url{https://people.scs.carleton.ca/~ldnel/3005winter2026/notes/02B%20Sample%20SQLite%20Databases/04%20Telephone%20Switch%20ER%20Model%20Rev%204.pdf} \\
-    \textit{Used for: Identifying entity relationships (Subscribers, Lines, Trunks) and schema constraints.}
-\end{thebibliography}
+\bibliographystyle{IEEEtran}
+\renewcommand{\section}[2]{}
+\bibliography{references}
+\endgroup
 
 \end{document}
