@@ -1,7 +1,5 @@
 # Personal Portfolio & Project Vault (`rah3.github.io`)
 
-![Live Site](https://shields.io) ![License: MIT](https://shields.io) ![Node.js](https://shields.io)
-
 A full-stack portfolio and project vault showcasing automated data pipelines, structured validation workflows, database engineering, and lightweight web applications. Designed with a modular, framework-free architecture for high reliability, deterministic behavior, and seamless static deployment.
 
 * **Live Portfolio:** [rah3.github.io/project-vault](https://rah3.github.io/project-vault/)
