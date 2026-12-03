@@ -18,7 +18,7 @@
 \usepackage{hyperref}
 \hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
 
-\changefontsizes{14.5pt}
+\changefontsizes{13.9pt}
 \tcbuselibrary{skins, breakable}
 \tcbset{breakable}
 
@@ -96,8 +96,8 @@
 }
 \makeatother
 
-\title{Portfolio Website (\texttt{0-rah3.github.io})}
-\subtitle{Personal Project}
+\title{Personal Portfolio \& Project Vault (\texttt{rah3.github.io})}
+\subtitle{Software Engineering \& Data Systems Portfolio}
 \author{Rahie Datta}
 \date{\today}
 
@@ -107,7 +107,7 @@
 
 	\textbf{Links:}\\
 	Live Site: \url{https://github.io} \\ 
-	Repo: \url{https://github.com}
+	Repository: \url{https://github.com}
 
 	\section{Overview}
 	\begin{tcolorbox}[
@@ -118,8 +118,8 @@
 		breakable
 		]
 		\begin{itemize}[leftmargin=*, label=$\bullet$]
-			\item \textbf{About:} Fourth-year Computer Science student at Carleton University specializing in software development, Linux systems, database design, and full-stack web applications.
-			\item \textbf{Architecture Summary:} Framework-free ES6+ modular JavaScript frontend paired with a Node.js/Express local server and automated GitHub Actions CI/CD to GitHub Pages.
+			\item \textbf{About:} Fourth-year Computer Science student at Carleton University (Minor in Mathematics, Class of 2027) specializing in automated data pipelines, structured validation workflows, database engineering, and Linux systems.
+			\item \textbf{Architecture Summary:} Decoupled, framework-free ES6+ modular JavaScript frontend paired with a Node.js/Express local server and automated GitHub Actions CI/CD to GitHub Pages.
 		\end{itemize}
 	\end{tcolorbox}
 
@@ -131,7 +131,7 @@
 		boxrule=0.8pt,
 		breakable
 		]
-		\textbf{Frontend \& Backend Stack:} HTML5/CSS3, Vanilla JavaScript (ES6+ modular architecture), Node.js, Express, Nodemon, Git, GitHub Actions, and Dependabot. Core modules include \texttt{Navigation.js}, \texttt{ScrollSpy.js}, \texttt{EmailClipboard.js}, and \texttt{App.js}.
+		\textbf{Frontend \& Backend Stack:} HTML5/CSS3, Vanilla JavaScript (ES6+ modular architecture), Node.js, Express, Nodemon, LaTeX, Git, GitHub Actions, and Dependabot. Core client modules include \texttt{App.js} (factory initialization), \texttt{Navigation.js}, \texttt{ScrollSpy.js}, and \texttt{EmailClipboard.js}.
 	\end{tcolorbox}
 
 	\section{Project Structure}
@@ -147,13 +147,13 @@
 		\dirtree{%
 		.1 0-rah3.github.io/.
 		.2 COMP3005\_Telecommunications\_Database/\DTcomment{Coursework database and SQL routing}.
-		.2 images/\DTcomment{Static assets}.
+		.2 images/\DTcomment{Portfolio visual assets and logos}.
 		.2 js/\DTcomment{App.js, Navigation.js, ScrollSpy.js, EmailClipboard.js}.
-		.2 index.html \DTcomment{Entry markup}.
+		.2 index.html \DTcomment{Main portfolio entry point}.
 		.2 style.css \DTcomment{Global stylesheet}.
-		.2 server.js \DTcomment{Express dev server}.
-		.2 package.json \DTcomment{Dependencies}.
-		.2 README.md / README.tex \DTcomment{Documentation}.
+		.2 server.js \DTcomment{Express local development server}.
+		.2 package.json \DTcomment{Node.js dependencies and scripts}.
+		.2 README.md / README.tex / README.pdf \DTcomment{Synchronized documentation}.
 		}
 	\end{tcolorbox}
 
@@ -166,9 +166,9 @@
 		breakable
 		]
 		\begin{itemize}[leftmargin=*, label=$\bullet$]
-			\item \textbf{CFIA Recall Search and Risk Analyzer:} Java 17+ CLI tool parsing 2,595+ Canadian Food Inspection Agency recall records.
-			\item \textbf{Telecommunications Switching Database (COMP 3005):} SQLite and relational SQL call-routing schema.
-			\item \textbf{Professional Portfolio Website (\texttt{0-rah3.github.io}):} Full-stack JavaScript portfolio deployed via automated GitHub Actions.
+			\item \textbf{Telecommunications Switching Database (COMP 3005):} SQLite and relational SQL call-routing schema with reproducible assembly and data integrity validation workflows.
+			\item \textbf{Automated Regulatory Data \& Validation Workflows:} Structured data pipelines and automated validation routines (Python, JSON, YAML, SQL) designed to process and verify complex datasets.
+			\item \textbf{Linux Systems \& Shell Development (COMP 3000):} Low-level OS primitives, process management (\texttt{fork}, \texttt{execve}), Bash scripting, and SSH system administration.
 		\end{itemize}
 	\end{tcolorbox}
 
@@ -181,7 +181,7 @@
 		breakable
 		]
 		\begin{enumerate}[leftmargin=*]
-			\item Clone repository: \texttt{https://github.com/rah3/project-vault.git} and \texttt{cd project-vault/0-rah3.github.io}
+			\item Clone repository (via \texttt{git clone <url>}): Clone the project-vault at \url{https://github.com/rah3/project-vault.git} and then change the working directory via \texttt{cd project-vault/0-rah3.github.io}
 			\item Install and run: \texttt{npm install} followed by \texttt{npm run dev}
 			\item Preview: Open \url{http://localhost:3000}
 		\end{enumerate}
