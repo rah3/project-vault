@@ -1,4 +1,4 @@
-﻿name: Deploy subfolder to GitHub Pages
+name: Deploy subfolder to GitHub Pages
 
 on:
   push:
@@ -34,4 +34,4 @@ jobs:
           path: '0-rah3.github.io'
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
