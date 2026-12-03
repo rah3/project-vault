@@ -1,149 +1,134 @@
-# Personal Portfolio Website (`rah3.github.io`)
+# Personal Portfolio & Project Vault (`rah3.github.io`)
 
-[![Live Site](https://img.shields.io/badge/Status-Live-brightgreen)](https://rah3.github.io)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-[![Node.js](https://img.shields.io/badge/Node.js-Express-green.svg)](package.json)
+![Live Site](https://shields.io) ![License: MIT](https://shields.io) ![Node.js](https://shields.io)
 
-Personal portfolio website showcasing software engineering projects, technical skills, and academic background. Designed with a lightweight, framework-free architecture for optimal performance and seamless static deployment.
+A full-stack portfolio and project vault showcasing automated data pipelines, structured validation workflows, database engineering, and lightweight web applications. Designed with a modular, framework-free architecture for high reliability, deterministic behavior, and seamless static deployment.
 
-**Live Site:** [rah3.github.io](https://rah3.github.io)  
-**GitHub Repository:** [github.com/rah3/rah3.github.io](https://github.com/rah3/rah3.github.io)
+* **Live Portfolio:** [rah3.github.io/project-vault](https://rah3.github.io/project-vault/)
+* **Source Repository:** [github.com/rah3/project-vault](https://github.com/rah3/project-vault/tree/main/0-rah3.github.io)
+
+---
 
 ## About
 
-I am a fourth-year Computer Science student at **Carleton University** pursuing a Bachelor of Computer Science with a Minor in Mathematics. 
+I am a fourth-year Computer Science student at **Carleton University** pursuing a Bachelor of Computer Science (BCS) with a Minor in Mathematics (Expected Graduation: 2027). 
 
-Core technical interests and focus areas include:
-* Software Engineering & System Design
-* Linux Systems & Process Management
-* Backend Development & APIs
-* Database Design & Optimization
-* Telecommunications Systems
-* Automation & Scripting
+My technical focus centers on building reliable, data-driven software systems:
+* **Data Pipelines & Validation:** Automated data ingestion, query optimization, and structured data validation (JSON, YAML, SQL).
+* **Database Design & Engineering:** Relational schema modeling, referential integrity, and deterministic query execution.
+* **Backend & Systems:** Linux/Unix environments, Bash scripting, Node.js/Express APIs, and process management.
+* **Software Engineering:** Modular architecture, reproducible build workflows, and comprehensive technical documentation (LaTeX/Markdown).
 
 ---
 
 ## Technology Stack
 
-The project relies on a modern, lightweight, and framework-free JavaScript architecture. It uses Node.js and Express solely for local development ergonomics, while the production assets are fully optimized for static delivery via GitHub Pages.
+The project uses a decoupled architecture: Node.js and Express provide a local development and testing environment, while production assets are optimized for zero-overhead static delivery via GitHub Pages.
 
 ### Frontend
-* HTML5 / CSS3: Semantic markup and modern custom styling.
-* Vanilla JavaScript (ES6+): Modular, performant implementation without heavy framework overhead.
+* **HTML5 & CSS3:** Semantic markup and responsive, accessible custom styling.
+* **JavaScript (ES6+ Modules):** Modular, framework-free client-side logic for fast load times and clean maintainability.
 
-### Backend & Tooling
-* Node.js & Express: Local development server and static asset proxying.
-* Git & GitHub: Version control and CI/CD hosting via GitHub Pages.
-* Nodemon: Hot-reloading utility during local development.
+### Backend, Data & Tooling
+* **Node.js & Express:** Local development server (`server.js`) and static asset routing.
+* **Documentation & Reporting:** LaTeX (`README.tex`, `DB.tex`) and Markdown for automated, publication-grade technical documentation.
+* **Version Control & CI/CD:** Git and GitHub Pages for automated static deployment.
 
 ---
 
 ## Architectural Style
 
-The codebase implements a **modular component pattern** and functional composition. Rather than relying on heavy client-side frameworks, the UI components are isolated into independent, testable modules.
+The frontend follows a **modular component pattern** and functional composition, isolating UI behaviors into independent, testable ES modules without third-party framework bloat.
 
 ### Core Modules
-* `Navigation.js`: Manages mobile responsive toggle states and layout adjustments.
-* `ScrollSpy.js`: Tracks user scroll position to dynamically highlight active navigation links.
-* `EmailClipboard.js`: Handles user interactions for quick email copying with visual feedback.
-
-### Application Factory Pattern
-Application startup and lifecycle management are initialized through a lightweight factory pattern:
-```js
-createApp().init();
-
-```
+* `App.js`: Initializes the application lifecycle using a lightweight factory pattern (`createApp().init()`).
+* `Navigation.js`: Manages mobile-responsive navigation states and layout transitions.
+* `ScrollSpy.js`: Tracks viewport scroll position to dynamically highlight active sections.
+* `EmailClipboard.js`: Provides one-click email copying with accessible user feedback.
 
 ---
 
-## Features
-My application has the following features:
-* **Fully Responsive**: Mobile-first design adapting seamlessly across mobile, tablet, and desktop viewports.
-* **Active Section Highlighting**: Real-time viewport tracking using intersection observers / scroll spy.
-* **Interactive Utilities**: One-click email copy-to-clipboard functionality.
-* **Lightweight & Fast**: Zero frontend framework bloat ensuring instant page load speeds.
-* **Express Development Server**: Local mock environment mirroring production static behavior.
+## Key Features
+
+* **Responsive, Accessible UI:** Mobile-first layout engineered for readability and cross-device compatibility.
+* **Zero-Framework Footprint:** Pure ES Modules and custom CSS ensure instant page loads and minimal attack surface.
+* **Integrated Project Vault:** Directly houses source code, database schemas, and compiled LaTeX technical reports (`DB.pdf`, `README.pdf`).
+* **Local Express Environment:** Mirrors production static behavior locally for rapid iteration and testing.
 
 ---
 
 ## Project Structure
-The project structure is as follows:
 
 ```text
-rah3.github.io/
-│
-├── index.html          # Main entry markup
-├── style.css           # Global stylesheet
-└── js/                 # Modular frontend scripts
-    ├── App.js          # Core application factory
-    ├── Navigation.js   # Mobile menu & nav controller
-    ├── ScrollSpy.js    # Active section tracker
-    └── EmailClipboard.js # Clipboard utility
-├── server.js               # Express local development server
-├── package.json            # Node.js dependencies and scripts
-└── README.md               # Project documentation
-
+0-rah3.github.io/
+├── COMP3005_Telecommunications_Database/   # SQLite database & routing scripts
+├── images/                                 # Portfolio visual assets & logos
+├── js/                                     # Modular frontend ES scripts
+│   ├── App.js                              # Core application factory
+│   ├── Navigation.js                       # Mobile menu & nav controller
+│   ├── ScrollSpy.js                        # Active section tracker
+│   └── EmailClipboard.js                   # Clipboard utility
+├── index.html                              # Main portfolio entry point
+├── style.css                               # Global stylesheet
+├── server.js                               # Express local development server
+├── package.json                            # Node.js dependencies and scripts
+├── README.md                               # Repository documentation
+└── README.tex / README.pdf                 # Compiled LaTeX documentation
 ```
 
+---
+
 ## Featured Projects
-Below are the showcased projects that I have worked on during my school term.
 
-### 1. Telecommunications Switching Database
+### 1. Telecommunications Switching Database (`COMP 3005`)
+* **Technologies:** SQLite, SQL, Python/Bash Automation
+* **Overview:** Designed and implemented a relational database modeling complex call-routing and trunk-selection logic. Built reproducible database generation, assembly, and validation workflows to enforce data integrity and deterministic routing behavior.
 
-* **Course:** COMP 3005 (Database Management Systems)
-* **Technologies:** SQLite, SQL, Relational Database Design
-* **Overview:** Designed and implemented a robust relational database schema tailored for telecommunications routing and subscriber switching management.
+### 2. Automated Regulatory Data & Validation Workflows
+* **Technologies:** Python, JSON, YAML, SQL
+* **Overview:** Engineered structured data pipelines and automated validation routines to process, verify, and standardize complex datasets while minimizing manual error.
 
-### 2. Linux Systems & Shell Development
+### 3. Linux Systems & Shell Development (`COMP 3000`)
+* **Technologies:** C, Linux/Unix, Bash, SSH
+* **Overview:** Implemented low-level OS primitives, process lifecycle management (`fork`, `execve`), environment variable handling, and remote system administration workflows.
 
-* **Course:** COMP 3000 (Operating Systems)
-* **Technologies:** Linux, Bash, System Calls, C
-* **Overview:** Explored low-level OS primitives, process management (`fork`, `execve`), environment variable handling, and remote SSH administration.
-
-### 3. Professional Portfolio Website
-
-* **Technologies:** Node.js, Express, JavaScript, HTML5/CSS3
-* **Overview:** This repository—built from scratch to highlight academic and practical engineering work.
+---
 
 ## Local Development
 
-To run the development environment locally:
-
-1. **Clone the repository:**
-```bash
-git clone [https://github.com/rah3/rah3.github.io.git](https://github.com/rah3/rah3.github.io.git)
-cd rah3.github.io
-
-```
-
+1. **Clone the repository and navigate to the project directory:**
+   ```bash
+   git clone https://github.com
+   cd project-vault/0-rah3.github.io
+   ```
 
 2. **Install dependencies:**
-```bash
-npm install
+   ```bash
+   npm install
+   ```
 
-```
+3. **Start the local development server:**
+   ```bash
+   npm run dev
+   ```
+   *(Or run `npm start` for standard execution.)*
 
+4. **View locally:** Open `http://localhost:3000` in your browser.
 
-3. **Start the development server:**
-```bash
-npm run dev
-
-```
-
-
-*(Or standard start: `npm start`)*
-4. **Open in your browser:**
-Navigate to `http://localhost:3000`.
+---
 
 ## Deployment
 
-This repository uses a decoupled deployment model:
-* **Production:** The contents of the `public/` directory are deployed statically to **GitHub Pages**.
-* **Development:** The `server.js` Express backend is used exclusively for local testing and does not run in production.
+This project uses a **decoupled deployment model**:
+* **Production:** Static assets (`index.html`, `style.css`, `js/`, `images/`) are served directly via **GitHub Pages**.
+* **Development:** `server.js` runs strictly in local environments to simulate static hosting and test routing.
+
+---
 
 ## Author
 
-**Rahie Datta**
-* Carleton University — Bachelor of Computer Science (BCS)
-* Expected Graduation: 2027
-* [GitHub Profile](https://github.com/rah3)
+**Rahie Datta**  
+Bachelor of Computer Science (Honours), Minor in Mathematics — Carleton University (Class of 2027)  
+* **Portfolio:** [rah3.github.io/project-vault](https://rah3.github.io/project-vault/)  
+* **GitHub:** [github.com/rah3](https://github.com/rah3)  
+* **LinkedIn:** [://linkedin.com](https://www.://linkedin.com)
