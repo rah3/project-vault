@@ -1,4 +1,4 @@
-﻿name: Deploy subfolder to GitHub Pages
+name: Deploy subfolder to GitHub Pages
 
 on:
   push:
@@ -29,7 +29,7 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: '0-rah3.github.io'
       - name: Deploy to GitHub Pages
