@@ -1,0 +1,13 @@
+﻿version: 2
+updates:
+  # Check npm packages inside your site folder
+  - package-ecosystem: "npm"
+    directory: "/0-rah3.github.io"
+    schedule:
+      interval: "weekly"
+
+  # Check GitHub Actions versions in .github/workflows
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"

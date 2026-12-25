@@ -1,0 +1,122 @@
+\documentclass{article}
+\usepackage{lmodern}
+\usepackage{fontspec}
+\setmainfont{Crimson Pro}
+
+\usepackage{scrextend}
+\changefontsizes{14.2pt}
+
+\usepackage{geometry}
+\geometry{margin=1in, includefoot}
+
+\usepackage{tcolorbox}
+\usepackage{parskip}
+\usepackage{amssymb}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{float}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+% --- Professional Link Setup ---
+\definecolor{darkblue}{rgb}{0, 0, 0.5}
+\hypersetup{colorlinks=true, linkcolor=darkblue, citecolor=darkblue, urlcolor=blue}
+
+% --- SQL Code Styling ---
+\lstset{
+    backgroundcolor=\color{gray!10},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    frame=single,
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    language=SQL
+}
+
+\setlength{\emergencystretch}{10em}
+\setlength{\hbadness}{18000}
+
+\begin{document}
+
+\begin{tcolorbox}[colback=darkblue!5, colframe=darkblue!75!black, title=\centering\Huge{README: myTunes Database Assembly}]
+    \LARGE
+    \textbf{Course:} COMP 3005AB - Assignment 3 \\
+    \textbf{Student:} Rahie Datta (101263083) \\
+    \textbf{Instructor:} Dr. Louis D. Nel \\
+    \textbf{Date:} February 26, 2026
+\end{tcolorbox}
+
+\section{Project Overview}
+This project involved the consolidation of diverse SQL datasets into a unified, normalized \texttt{myTunes} database. Following the \textit{``Practice, Practice, Practice''} philosophy, the implementation ensures 100\% referential integrity and optimized query performance.
+
+\section{Problem 1: Telephone Scenario (P1.01--P1.10)}
+The first phase involved querying a telephone system database. Below are the Relational Algebra (RA) specifications for the core logic implemented in the \texttt{P1\_XX.sql} scripts \cite{nel_er_model}.
+
+\subsection{Relational Algebra Specifications}
+Let $S$=Subscribers, $L$=Lines, $C$=Calls, $V$=Services, $SS$=Service\_Subscribers, and $T$=Trunks.
+
+\begin{align*}
+    \textbf{1. P1.01 (Directory):} \enskip & \Pi_{\text{name, address, area, office, number}} \\
+        & \quad \left(S \bowtie_{S.\text{portid} = L.\text{portid}} L\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{2. P1.02 (Office Utilization):} \enskip & {}_{\text{area, office}} \mathcal{G}_{\text{COUNT}(*) \rightarrow \text{num\_sub}} (L) && \text{\cite{nel_rel_alg}} \\
+    \textbf{3. P1.03 (Intra-switch Calls):} \enskip & \Pi_{\text{name}} \Big(S \bowtie_{S.\text{portid} = C.\text{orig}} \\
+        & \quad (C \bowtie L1 \bowtie L2)\Big) && \text{\cite{nel_rel_alg}} \\
+    \textbf{4. P1.04 (No Origination):} \enskip & \Pi_{\text{name}}(S) \\
+        & \quad - \Pi_{\text{name}}\left(S \bowtie_{S.\text{portid} = C.\text{orig}} C\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{5. P1.05 (Total Inactivity):} \enskip & \Pi_{\text{name}}(S) - \Pi_{\text{name}}\left(S \bowtie_{S.\text{orig}} C\right) \\
+        & \quad - \Pi_{\text{name}}\left(S \bowtie_{S.\text{term}} C\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{6. P1.06 (Power Users/Division):} \enskip & \Pi_{\text{name, service}}(S \bowtie SS) \div \Pi_{\text{scode}}(V) && \text{\cite{nel_rel_alg}} \\
+    \textbf{7. P1.07 (Trunk Load):} \enskip & {}_{\text{foreign\_sw}} \mathcal{G}_{\text{COUNT}(\text{call\_id})} \\
+        & \quad \left(T \bowtie_{T.\text{portid}=C.\text{orig} \lor T.\text{portid}=C.\text{term}} C\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{8. P1.08 (Service Rank):} \enskip & \tau_{\text{sub\_count} \downarrow} \Big({}_{\text{service}} \mathcal{G}_{\text{COUNT}(\text{portid})} \\
+        & \quad (V \bowtie_{\text{left}} SS)\Big) && \text{\cite{nel_rel_alg}} \\
+    \textbf{9. P1.09 (Area 613 Routing):} \enskip & \Pi_{\text{portid, foreign\_sw}} \left(T \bowtie \sigma_{\text{area}='613'}(TR)\right) && \text{\cite{nel_rel_alg}} \\
+    \textbf{10. P1.10 (Facility State):} \enskip & \Pi_{\text{portid}} \left(\sigma_{\text{state}='BUSY'}(CH)\right) && \text{\cite{nel_rel_alg}}
+\end{align*}
+
+\section{Problem 2: Database Assembly \& ETL}
+The assembly phase managed the ingestion of 6 TA-contributed datasets. 
+
+\subsection{Data Integrity \& Orphan Pruning}
+A total of \textbf{204 orphans} were initially detected. After merging the data and identifying malformed records from specific contributors, a final pruning step was executed:
+\begin{lstlisting}
+DELETE FROM master_songs WHERE cd_id NOT IN (SELECT cd_id FROM master_cds);
+\end{lstlisting}
+This resulted in a final count of \textbf{5,532 valid song records} and \textbf{0 orphans}.
+
+\subsection{Final Database Metrics}
+The final metrics confirm the scale and integrity of the assembled \texttt{myTunes} database.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lr}
+        \toprule
+        \textbf{Metric} & \textbf{Value} \\
+        \midrule
+        Total Songs Loaded & 5,532 \\
+        Total CDs Recorded & 441 \\
+        Average Songs/CD & 12.54 \\
+        Integrity Status & 100\% Verified \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Maintenance \& Optimization}
+The final \texttt{myTunes.db} was optimized using standard SQLite maintenance commands \cite{sqlite_doc}:
+\begin{itemize}
+    \item \textbf{VACUUM:} To reclaim storage and reduce fragmentation.
+    \item \textbf{ANALYZE:} To update the query planner's internal statistics for better join performance.
+\end{itemize}
+
+
+\begingroup
+\titlespacing*{\section}{0pt}{12pt plus 2pt minus 2pt}{4pt plus 1pt minus 1pt}
+\section{References}
+\bibliographystyle{IEEEtran}
+\renewcommand{\section}[2]{}
+\bibliography{references}
+\endgroup
+
+\end{document}

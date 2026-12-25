@@ -1,0 +1,28 @@
+{
+  "name": "rahiedatta.dev",
+  "version": "2.0.0",
+  "description": "Rahie Datta Portfolio - Node.js, Express, Modular JavaScript, Functional Composition",
+  "homepage": "https://rahiedatta.dev",
+  "main": "server.js",
+  "scripts": {
+    "dev": "nodemon server.js",
+    "start": "node server.js"
+  },
+  "keywords": [
+    "portfolio",
+    "nodejs",
+    "express",
+    "javascript",
+    "linux",
+    "software-engineering",
+    "database-systems"
+  ],
+  "author": "Rahie Datta",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}

@@ -1,0 +1,24 @@
+\documentclass[tikz, border=2pt]{standalone}
+
+\begin{document}
+\begin{tikzpicture}[
+  line cap=round,
+  line join=round,
+  globe/.style={
+    draw=blue!70!black,
+    thick
+  }
+]
+  % Outer circle with subtle fill
+  \draw[globe, fill=blue!10] (0,0) circle (0.75cm);
+  
+  % Vertical meridian (ellipse) and central axis
+  \draw[globe] (0,0) ellipse (0.35cm and 0.75cm);
+  \draw[globe] (0,-0.75cm) -- (0,0.75cm);
+  
+  % Equator and latitude lines
+  \draw[globe] (-0.75cm,0) -- (0.75cm,0);
+  \draw[globe] (-0.65cm,0.375cm) -- (0.65cm,0.375cm);
+  \draw[globe] (-0.65cm,-0.375cm) -- (0.65cm,-0.375cm);
+\end{tikzpicture}
+\end{document}

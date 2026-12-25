@@ -1,0 +1,150 @@
+\documentclass[12pt]{article}
+\usepackage{fix-cm}
+\usepackage{fontspec}
+\setmainfont{Nimbus Roman}
+\setsansfont{Nimbus Sans}
+\setmonofont{Nimbus Mono PS}
+\usepackage[letterpaper, margin=1in]{geometry}
+\usepackage{scrextend}
+\usepackage{parskip}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{tcolorbox}
+\usepackage{xcolor}
+\definecolor{AccentGray}{HTML}{595959}
+\definecolor{TextBlack}{HTML}{000000}
+\definecolor{LightGray}{HTML}{F2F2F2}
+\changefontsizes{11.5pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.30}
+\setlength{\parskip}{1.00em plus 0.12em minus 0.08em}
+\setlist{itemsep=0.55em, topsep=0.65em, parsep=0.35em, partopsep=0pt}
+\lstset{
+  basicstyle=\ttfamily\footnotesize,
+  breaklines=true,
+  breakatwhitespace=false,
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false,
+  frame=single,
+  rulecolor=\color{AccentGray},
+  backgroundcolor=\color{LightGray},
+  xleftmargin=0.5em,
+  xrightmargin=0.5em,
+  aboveskip=8pt,
+  belowskip=10pt
+}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{\z@}%
+  {-1.2em \@plus -0.3em \@minus -0.2em}%
+  {0.5em \@plus 0.2em}%
+  {\normalfont\sffamily\large\bfseries}}
+\makeatother
+\makeatletter
+\newcommand{\@subtitle}{}
+\newcommand{\subtitle}[1]{%
+  \gdef\@subtitle{#1}%
+}
+\renewcommand{\maketitle}{%
+  \begin{center}
+    \begin{tcolorbox}[
+      colback=white,
+      colframe=black,
+      boxrule=0.8pt,
+      arc=2mm,
+      width=0.9\textwidth
+    ]
+      \centering
+      {\LARGE \bfseries \@title \par}
+      \vskip 0.5em
+      {\Large \itshape \@subtitle \par}
+      \vskip 1em
+      {\large \@author \par}
+      \vskip 0.5em
+      {\normalsize \@date \par}
+    \end{tcolorbox}
+  \end{center}
+}
+\makeatother
+\title{Ottawa 311 Analyzer}
+\subtitle{City of Ottawa Civic Service Request Project Specification}
+\author{Muse}
+\date{\today}
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={City of Ottawa 311 Service Request Analyzer Project Specification},
+  pdfauthor={Muse},
+  colorlinks=true,
+  linkcolor=TextBlack,
+  urlcolor=AccentGray
+}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+
+For his (Rahie Datta's) second 2.5-hour weekend sprint, he can build a City of Ottawa 311 / Civic Service Request Analyzer using built-in Python (csv, collections, math). It requires zero external libraries and shows Ottawa-based government/public-sector managers he can work with local municipal datasets.
+
+\section{Minute-by-Minute Plan (2.5 Hours)}
+
+\begin{itemize}
+  \item 0:00 -- 0:20: Create folder ottawa-311-analyzer and save the sample CSV below as ottawa\_311.csv (or download a slice from open.ottawa.ca).
+  \item 0:20 -- 1:15: Write ottawa\_analyzer.py to count requests by Ottawa ward (e.g., Barrhaven, Kanata, Rideau-Vanier) and calculate average resolution times.
+  \item 1:15 -- 2:00: Add an anomaly check flagging any service category taking longer than Mean + 1 Std Dev days to resolve.
+  \item 2:00 -- 2:30: Push to GitHub with a short README.md.
+\end{itemize}
+
+\section{Sample ottawa\_311.csv}
+
+\begin{lstlisting}
+Date,Ward,Category,DaysToClose
+2026-10-01,Barrhaven West,Pothole Repair,4
+2026-10-02,Kanata North,Streetlight Outage,2
+2026-10-03,Rideau-Vanier,Missed Garbage Collection,1
+2026-10-04,Barrhaven West,Water Main Inspection,12
+2026-10-05,Orleans South,Tree Pruning,18
+2026-10-06,Somerset,Traffic Signal Timing,3
+2026-10-07,Barrhaven West,Park Maintenance,5
+2026-10-08,Kanata South,Snow/Ice Clearing,2
+\end{lstlisting}
+
+\section{Complete 1-File Starter Code (ottawa\_analyzer.py)}
+
+\begin{lstlisting}[language=Python]
+import csv
+import math
+from collections import defaultdict
+
+def analyze_311(filepath):
+    by_ward = defaultdict(list)
+    all_days = []
+
+    with open(filepath, mode="r", encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            days = int(row["DaysToClose"])
+            by_ward[row["Ward"]].append((row["Category"], days))
+            all_days.append(days)
+
+    mean = sum(all_days) / len(all_days)
+    std_dev = math.sqrt(sum((d - mean) ** 2 for d in all_days) / len(all_days))
+    threshold = mean + std_dev
+
+    print(f"=== Ottawa 311 Service Analyzer (N = {len(all_days)}) ===")
+    print(f"Avg Resolution: {mean:.1f} days | Std Dev: {std_dev:.1f} days\n")
+
+    for ward, items in by_ward.items():
+        ward_avg = sum(d for _, d in items) / len(items)
+        print(f"Ward: {ward} ({len(items)} requests, Avg: {ward_avg:.1f} days)")
+        for cat, d in items:
+            flag = " [DELAY ANOMALY]" if d > threshold else ""
+            print(f"  - {cat}: {d} days{flag}")
+
+if _name_ == "_main_":
+    analyze_311("ottawa_311.csv")
+\end{lstlisting}
+
+\section{Resume Bullet Point (Weekend 2)}
+
+Developed a zero-dependency Python civic analytics tool for City of Ottawa 311 service data, grouping municipal requests by ward and applying standard-deviation thresholding ($\mu$ + $\sigma$) to flag delayed infrastructure repairs.
+
+
+\end{document}

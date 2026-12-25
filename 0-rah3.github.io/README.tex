@@ -1,0 +1,189 @@
+\documentclass{article}
+\usepackage[table]{xcolor}
+\usepackage{lmodern}
+\usepackage{geometry}
+\geometry{letterpaper, margin=0.9in, includefoot}
+
+\usepackage{fontspec}
+\setmainfont{Crimson Pro}[Ligatures=TeX]
+\setmonofont{Courier New}[Ligatures=TeX]
+
+\usepackage{tcolorbox}
+\usepackage{dirtree}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage{scrextend}
+\usepackage{listings}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue}
+
+\changefontsizes{13.9pt}
+\tcbuselibrary{skins, breakable}
+\tcbset{breakable}
+
+\setlength{\emergencystretch}{5em}
+\setlength{\hbadness}{100000}
+
+% Custom colors for code blocks
+\definecolor{codeblue}{rgb}{0.1,0.1,0.8}
+\definecolor{codegreen}{rgb}{0.0,0.5,0.0}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{rgb}{0.95,0.95,0.92}
+
+\lstdefinestyle{codeblock}{
+    backgroundcolor=\color{backcolour},
+    basicstyle=\ttfamily\small,
+    breaklines=true,
+    keepspaces=true,
+    frame=single,
+    rulecolor=\color{gray!50},
+    framerule=0.5pt,
+    framesep=6pt,
+    tabsize=2,
+    showstringspaces=false
+}
+
+\lstdefinelanguage{JavaScript}{
+  keywords={break, case, catch, continue, debugger, default, delete, do, else, finally, for, function, if, in, instanceof, new, return, switch, this, throw, try, typeof, let, const, var, void, while, with, async, await, export, import, from},
+  morecomment=[l]{//},
+  morecomment=[s]{/*}{*/},
+  morestring=[b]',
+  morestring=[b]",
+  morestring=[b]`,
+  sensitive=true
+}
+
+\lstset{
+  language=JavaScript,
+  backgroundcolor=\color{backcolour},
+  commentstyle=\color{codegreen},
+  keywordstyle=\color{codeblue},
+  stringstyle=\color{codepurple},
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  keepspaces=true,
+  showstringspaces=false,
+  tabsize=2,
+  frame=single,
+  rulecolor=\color{gray!50}
+}
+
+\makeatletter
+\newcommand{\subtitle}[1]{%
+	\gdef\@subtitle{#1}%
+}
+
+\renewcommand{\maketitle}{%
+	\begin{center}
+		\begin{tcolorbox}[
+			colback=white,
+			colframe=black,
+			boxrule=0.8pt,
+			arc=2mm,
+			width=0.9\textwidth
+			]
+			\centering
+			{\LARGE \bfseries \@title \par}
+			\vskip 0.5em
+			{\Large \itshape \@subtitle \par}
+			\vskip 1em
+			{\large \@author \par}
+			\vskip 0.5em
+			{\normalsize \@date \par}
+		\end{tcolorbox}
+	\end{center}
+}
+\makeatother
+
+\title{Personal Portfolio \& Project Vault (\texttt{rah3.github.io})}
+\subtitle{Software Engineering \& Data Systems Portfolio}
+\author{Rahie Datta}
+\date{\today}
+
+\begin{document}
+	\maketitle
+	\thispagestyle{empty}
+
+	\textbf{Links:}\\
+	Live Site: \url{https://github.io} \\ 
+	Repository: \url{https://github.com}
+
+	\section{Overview}
+	\begin{tcolorbox}[
+		colback=blue!5!white,
+		colframe=blue!50!black,
+		arc=2mm,
+		boxrule=0.8pt,
+		breakable
+		]
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{About:} Fourth-year Computer Science student at Carleton University (Minor in Mathematics, Class of 2027) specializing in automated data pipelines, structured validation workflows, database engineering, and Linux systems.
+			\item \textbf{Architecture Summary:} Decoupled, framework-free ES6+ modular JavaScript frontend paired with a Node.js/Express local server and automated GitHub Actions CI/CD to GitHub Pages.
+		\end{itemize}
+	\end{tcolorbox}
+
+	\section{Technology Stack \& Architecture}
+	\begin{tcolorbox}[
+		colback=gray!5!white,
+		colframe=gray!60!black,
+		arc=2mm,
+		boxrule=0.8pt,
+		breakable
+		]
+		\textbf{Frontend \& Backend Stack:} HTML5/CSS3, Vanilla JavaScript (ES6+ modular architecture), Node.js, Express, Nodemon, LaTeX, Git, GitHub Actions, and Dependabot. Core client modules include \texttt{App.js} (factory initialization), \texttt{Navigation.js}, \texttt{ScrollSpy.js}, and \texttt{EmailClipboard.js}.
+	\end{tcolorbox}
+
+	\section{Project Structure}
+	\begin{tcolorbox}[
+		colback=gray!5!white,
+		colframe=gray!60!black,
+		arc=2mm,
+		boxrule=0.8pt,
+		breakable
+		]
+		\renewcommand*\DTstylecomment{\rmfamily\color{black!65}}
+		\renewcommand*\DTstyle{\ttfamily\small}
+		\dirtree{%
+		.1 0-rah3.github.io/.
+		.2 COMP3005\_Telecommunications\_Database/\DTcomment{Coursework database and SQL routing}.
+		.2 images/\DTcomment{Portfolio visual assets and logos}.
+		.2 js/\DTcomment{App.js, Navigation.js, ScrollSpy.js, EmailClipboard.js}.
+		.2 index.html \DTcomment{Main portfolio entry point}.
+		.2 style.css \DTcomment{Global stylesheet}.
+		.2 server.js \DTcomment{Express local development server}.
+		.2 package.json \DTcomment{Node.js dependencies and scripts}.
+		.2 README.md / README.tex / README.pdf \DTcomment{Synchronized documentation}.
+		}
+	\end{tcolorbox}
+
+	\section{Featured Projects}
+	\begin{tcolorbox}[
+		colback=gray!5!white,
+		colframe=gray!60!black,
+		arc=2mm,
+		boxrule=0.8pt,
+		breakable
+		]
+		\begin{itemize}[leftmargin=*, label=$\bullet$]
+			\item \textbf{Telecommunications Switching Database (COMP 3005):} SQLite and relational SQL call-routing schema with reproducible assembly and data integrity validation workflows.
+			\item \textbf{Automated Regulatory Data \& Validation Workflows:} Structured data pipelines and automated validation routines (Python, JSON, YAML, SQL) designed to process and verify complex datasets.
+		\end{itemize}
+	\end{tcolorbox}
+
+	\section{Local Development}
+	\begin{tcolorbox}[
+		colback=blue!5!white,
+		colframe=blue!50!black,
+		arc=2mm,
+		boxrule=0.8pt,
+		breakable
+		]
+		\begin{enumerate}[leftmargin=*]
+			\item Clone repository (via \texttt{git clone <url>}): Clone the project-vault at \url{https://github.com/rah3/project-vault.git} and then change the working directory via \texttt{cd project-vault/0-rah3.github.io}
+			\item Install and run: \texttt{npm install} followed by \texttt{npm run dev}
+			\item Preview: Open \url{http://localhost:3000}
+		\end{enumerate}
+	\end{tcolorbox}
+
+\end{document}
